@@ -27,12 +27,16 @@ Embeds the Poplolli Agent Studio (multi-provider AI, MCP tools, checkpoints, PTY
 The same agent in your terminal, for macOS and Linux with Python 3.10 or newer:
 
 ```bash
-uv tool install https://github.com/BlacMeW/poplolli-agent-public/releases/download/cli-v0.3.91/agentic_coder-0.3.91-py3-none-any.whl
+uv tool install https://github.com/BlacMeW/poplolli-agent-public/releases/download/cli-v0.3.92/agentic_coder-0.3.92-py3-none-any.whl
 # or
-pipx install https://github.com/BlacMeW/poplolli-agent-public/releases/download/cli-v0.3.91/agentic_coder-0.3.91-py3-none-any.whl
+pipx install https://github.com/BlacMeW/poplolli-agent-public/releases/download/cli-v0.3.92/agentic_coder-0.3.92-py3-none-any.whl
 ```
 
 Then run `poplolli` inside a project folder. Newer versions are the `cli-v*` entries on the [Releases](https://github.com/BlacMeW/poplolli-agent-public/releases) page; to update, install the new URL with `--force`.
+
+## Follow us
+
+[Poplolli Agent on Facebook](https://www.facebook.com/profile.php?id=61598136005818)
 
 ## About — In Memory of Mg Wunna Ko
 
