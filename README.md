@@ -3,7 +3,7 @@
 Embeds the Poplolli Agent Studio (multi-provider AI, MCP tools, checkpoints, PTY terminal, and browser preview) directly inside VS Code / Antigravity / Cursor.
 
 ## Requirements
-- macOS or Linux (Windows is not supported yet).
+- macOS, Linux, or Windows (**preview**: tested automatically, not yet in daily use). On Windows, also install Git, and tick "Add to PATH" when installing Python.
 - Python 3.10 or newer on your PATH (for example from python.org or `brew install python`).
 - On first launch the extension creates `~/.poplolli-agent/venv` and installs its Python backend there. This takes about a minute and needs an internet connection; progress is shown in the **Poplolli Agent** output panel.
 - An API key for the AI provider you choose (Gemini, OpenAI-compatible, or a local server such as oMLX, LM Studio or Ollama), entered in the studio's settings.
