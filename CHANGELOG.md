@@ -12,6 +12,39 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [0.2.159] — 2026-12-30
+
+### Added
+
+- **Facebook page** link on the extension page.
+
+### Fixed
+
+- The step checklist no longer asks for approval.
+
+## [CLI 0.3.92] — 2026-12-30
+
+### Added
+
+- **CI use**: `--max-model-calls` and `--max-total-tokens` limit a print mode
+  run. The README explains how to run the CLI in a pipeline.
+
+### Changed
+
+- **Print mode exit codes**: 3 when a tool was refused because there was nobody
+  to ask, 4 at a step or token limit, 5 on `--print-timeout`, 6 for errors
+  worth retrying (before: 1, or 0 for the first two). The JSON result has
+  `status` and `exit_code`.
+- **Print mode without a terminal** refuses approvals instead of prompting.
+
+### Fixed
+
+- Reaching `--max-steps` no longer writes a plain line into JSON output or
+  prints a `GeneratorExit` traceback.
+- Print mode fails with a hint to use `--no-sandbox` when the OS refuses the
+  command sandbox (in Docker the run used to end with exit code 0).
+- The step checklist tools no longer ask for approval.
+
 ## [0.2.158] — 2026-12-30
 
 ### Changed
