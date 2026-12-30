@@ -10,6 +10,288 @@ and the project uses two version lines (git tags are prefixed accordingly):
 - **macOS app / CLI** — `0.3.x`, tags `app-v0.3.x` — built with py2app from
   `pyproject.toml` / `setup.py`.
 
+## [Unreleased]
+
+## [0.2.157] — 2026-12-30
+
+### Added
+
+- **Windows support (preview)** for the extension: the backend runs on Windows,
+  and the terminal panel opens PowerShell. It passes the automated tests there
+  but has not been used much yet; the command sandbox is not verified on
+  Windows. Please report problems with the text of the Poplolli Agent output
+  panel.
+
+### Fixed
+
+- Saving the same attachment twice at once no longer fails on Windows.
+
+## [CLI 0.3.91] — 2026-12-30
+
+### Added
+
+- CLI: `/rewind`, `/fork`, `/btw`, `/context`, `/config`, `/theme`,
+  `/thinking`, `/hooks`, `/keybindings` (or `?`).
+- CLI: an install file (wheel) for macOS and Linux, released as `cli-v<version>`.
+
+### Changed
+
+- CLI: new terminal look: a ruled `>` input with a status line under it, one-line
+  thinking summaries, and tool approvals as a menu.
+
+## [0.2.156] — 2026-12-29 — app 0.3.90
+
+### Added
+
+- CLI: streamed answers are shown as Markdown; Shift+Tab switches between
+  default, accept-edits and plan; `/sandbox`; `/diff` in colour.
+
+- **Run outside the sandbox without asking** (Settings → Execution & Advanced,
+  or `/sandbox outside allow` in the CLI): off by default. When on, a command
+  that leaves the command sandbox runs with no dialog, with your full file and
+  network access. Read-Only still refuses.
+
+### Fixed
+
+- CLI: Ctrl-C in a slash command (loading models, `/undo`) no longer quits; a
+  bad `@~user` mention or a number like `²` no longer errors out of the loop;
+  `<` or `&` in a model name no longer breaks the status bar; `@file`
+  completion searches the whole project, not its first 300 files.
+
+## [0.2.155] — 2026-12-29 — app 0.3.89
+
+### Added
+
+- **Settings → Planning**: *Steps first* (default) has the agent list its steps
+  before it edits files or runs commands; *Approve first* writes a plan, shows it
+  in the chat with a **Proceed** button and changes nothing until you approve;
+  *Off* leaves it to the model.
+- CLI: `/model` lists and switches models, `/models` lists every configured
+  provider, `/provider` shows each provider's status, `/key` and `/url` save
+  settings shared with Web Studio. New `poplolli models`, `providers`,
+  `conversations` and `mcp` commands.
+- CLI flags: `-c`, `-r`, `--add-dir`, `--mode`, `--effort`, `--sandbox`,
+  `--dangerously-skip-permissions`, `-i`, `--output-format`, `--input-format`,
+  `--json-schema`, `--print-timeout`, `--max-steps`.
+- CLI session: `/mode`, `/effort`, `/add-dir`, `/diff`, `/undo`, `/init`,
+  `/skills`, `/status`, `/copy`, `!command`, and answering the agent's
+  questions.
+- CLI: `/model` and `/provider` are searchable arrow-key lists across every
+  ready provider, with recent models first and `/model -` for the last one.
+- CLI: small-model mode (`/small`, `--small-model`).
+- CLI: piped input with `-p`, `--version`, `-r <number>`.
+- CLI: skills run by name (`/<skill>`, also with `-p`); `/history`, `/export`,
+  `/rename`, `/permissions`; a resumed conversation shows its last turns;
+  `poplolli install` puts the command on PATH.
+- Folder trust: the CLI, Web Studio and the IDE extension ask before the agent
+  works in a new folder, and share one list of trusted folders. The CLI does not
+  start an untrusted folder's `.poplolli/mcp.json` servers (`--trust`); Web
+  Studio runs nothing there until trusted (chat mode needs no trust).
+- Lolli, the pixel cat, walks in the CLI while the agent works (`/cat`).
+
+### Changed
+
+- CLI: conversations are saved under `~/.poplolli-agent/cli_sessions/` instead
+  of `<project>/.poplolli/`. Earlier CLI sessions stay where they were
+  (`--save-dir <project>/.poplolli/sdk_sessions` to reach them).
+- CLI: each start is a new conversation; `-c` (or `--resume` without an id)
+  continues the latest one. A task may now use 200 tool calls (was 25).
+- CLI: print mode exits with 1 when the run fails.
+
+### Fixed
+
+- The step checklist stayed at 0 while the agent worked: the agent is now
+  reminded to update it after 15 tool calls and before it finishes, and no step
+  keeps spinning after the turn ends.
+- `/plan` with local (OpenAI-compatible) models could edit files and run commands
+  before you approved. A plan turn now blocks edits, commands, subagents and all
+  MCP tools.
+- The implementation plan written by `/plan` was not shown in the chat.
+- `/undo` (and file revert) in a project below the repository root deleted a
+  changed file instead of restoring it.
+- CLI: `[...]` in tool arguments or errors crashed the turn; one Ctrl-C at the
+  prompt no longer quits; `--max-steps` applies in the REPL.
+- CLI: switching provider kept the previous provider's API key and base URL.
+- CLI: `@file` mentions were completed but their content was not attached.
+- CLI: Ctrl-C during a turn ended the whole session.
+- Approval previews show a diff for file writes instead of raw arguments.
+
+## [app only] — 2026-12-29 — app 0.3.88
+
+### Added
+
+- Interactive `poplolli` CLI (`prompt_toolkit` + `rich`) with streaming thoughts,
+  Markdown responses, colored diff/command approvals (`[y] Approve / [n] Reject /
+  [a] Always allow / [q] Abort`), `@file` completion, and slash commands
+  (`/plan`, `/model`, `/provider`, `/policy`, `/mcp`, `/resume`, `/clear`,
+  `/tokens`, `/help`, `/exit`).
+- Global `poplolli` console script entry point in `pyproject.toml` and `-p`
+  short flag for `--prompt`.
+
+## [0.2.154] — 2026-12-29 — app 0.3.87
+
+### Changed
+
+- While a task is running, its step list stays pinned above the chat, so it no
+  longer scrolls away behind tool calls and replies.
+
+## [0.2.153] — 2026-12-28 — app 0.3.86
+
+### Fixed
+
+- An approval or question card that is waiting for your answer now stays at the
+  bottom of the chat, instead of being pushed up by notes that arrive after it.
+
+## [0.2.152] — 2026-12-28 — app 0.3.85
+
+### Added
+
+- A queued message can be added to the running task with **↳**, without
+  stopping it. The agent reads it at its next tool call (that call is skipped
+  once and can be repeated), or before the turn ends. A message the agent did
+  not take is sent after the turn, as before. Messages with images or starting
+  with `/` can only be queued.
+
+### Fixed
+
+- Pressing Enter twice, or double-clicking Send, after queueing a message no
+  longer stops the running task and drops the queue. Enter in an empty composer
+  does nothing while a task runs; Esc and the Stop button still stop it.
+
+## [0.2.151] — 2026-12-28 — app 0.3.84
+
+### Fixed
+- Planning no longer turns into code changes when the project has a verify
+  command. Writing the plan file counted as an edit, so the checks ran, and a
+  failing check told the agent to fix the code. Only edits inside the project
+  start the checks now.
+
+## [0.2.150] — 2026-12-27 — app 0.3.83
+
+### Added
+- Next-prompt suggestion: after a reply, the empty message box shows a likely
+  next prompt. Tab fills it in (it is not sent), Esc dismisses it. Settings →
+  Prompt suggestions: Auto (the model on cloud providers without rate limits;
+  free built-in rules on local and limited ones), On (always the model) or Off.
+
+## [0.2.149] — 2026-12-27 — app 0.3.82
+
+### Changed
+- An answered approval moves up into the turn's work block, so approvals no
+  longer pile up under the reply and hide it.
+- "Context compacted" notes no longer appear in the chat; the Activity panel
+  still records them.
+- The pinned bar above the composer reads "Uncommitted: N files", so it no
+  longer looks like a copy of the reply's "files changed" card.
+
+## [0.2.148] — 2026-12-26 — app 0.3.81
+
+### Changed
+- An answered approval card folds to one line (outcome, tool, and the command
+  or file). Click it to see the details again.
+- A request to run outside the command sandbox says why Auto-Approve does not
+  cover it.
+
+### Fixed
+- Long commands in an approval card wrap, so you see all of what you approve.
+- Diffs no longer show an empty line between changed lines.
+- Narrow panels: the folder name stays on one line, and model names are no
+  longer squeezed out of the model picker.
+- The model picked by default is no longer an audio, embedding or OCR model.
+- Opening a folder inside a git repository now honours `.gitignore` and reports
+  that folder's git status.
+
+## [0.2.147] — 2026-12-26 — app 0.3.80
+
+### Security
+- Projects get a `.poplolli/.gitignore` that keeps chat history, SDK session
+  state and pasted images (`sessions/`, `sdk_sessions/`, `attachments/`) out of
+  git. Rules, skills, hooks and `mcp.json` can still be committed. An existing
+  file is left as it is, and files already committed stay tracked.
+
+## [0.2.146] — 2026-12-26 — app 0.3.79
+
+### Security
+- With the command sandbox on, a command that asks to run outside it
+  (`BypassSandbox`) needs your OK every time, in Auto-Approve too; "always
+  allow" and switching to Auto-Approve do not answer it. Read-Only refuses it.
+  Before, the model could leave the sandbox by itself, without a prompt.
+- With the command sandbox on, workflow scripts (`run_workflow`) are off: their
+  Python ran outside the sandbox.
+- `.poplolli/hooks.py` no longer runs just because a project has it. Review and
+  trust it in Settings → Project hooks; a changed file must be trusted again.
+
+### Added
+- `scripts/release_app.sh` now also builds a `.dmg` (drag-to-Applications
+  layout) alongside the `.zip`, and publishes both to the
+  [public mirror releases](https://github.com/BlacMeW/poplolli-agent-public/releases)
+  in addition to the private repo.
+- README links to the public releases page for prebuilt `.dmg` / `.zip`
+  downloads.
+
+## [0.2.145] — 2026-12-26
+
+### Changed
+- Every modal has the same header and close button, opens with focus inside,
+  keeps Tab inside, returns focus when closed and is announced as a dialog;
+  menus take the arrow keys.
+- Question and approval dialogs: full-width numbered choices, keyboard
+  control (digits and Enter), an answer summary after sending, and a clear
+  "Expired" state once the agent is no longer waiting.
+
+### Fixed
+- A question or approval left unanswered for 10 minutes no longer ends the
+  turn (or reloads the oMLX model) as if the model had stalled, and the page's
+  12-minute watchdog skips that wait too.
+- Enter or a digit no longer answers an approval hidden behind Settings or
+  another modal.
+- Esc closes the modal or menu in front without also stopping the running
+  task; the model picker asks and Settings saves as their close buttons do.
+- The folder dialog no longer disappears after 2 minutes, opens for folder
+  names with quotes, opens only once, reports failures and does not claim to
+  switch workspace during a run.
+- Desktop GUI approval: no button is focused, so a stray Space cannot approve.
+- VS Code: cancelling the workspace folder list no longer opens a second dialog.
+- A dialog answered too late no longer shows "Answered" or "Approved".
+
+## [0.2.144] — 2026-12-26
+
+### Changed
+- Release & download links in the README and `vscode-extension/README.md`
+  now point at the [public mirror releases](https://github.com/BlacMeW/poplolli-agent-public/releases)
+  as the primary source (the private repo is only visible to collaborators,
+  so the old links looked stale/broken to everyone else). Republished so the
+  Marketplace / Open VSX listing pages show the corrected README.
+
+## [0.2.143] — 2026-12-25 — app 0.3.78
+
+### Fixed
+- **Empty sessions are no longer saved.** Opening a new conversation and not
+  sending anything no longer creates an empty saved session in the session
+  store; the session is saved as soon as it has content.
+
+## [0.2.142] — 2026-12-25
+
+### Changed
+- `repository`, `bugs`, and `changelog` links now point to the public
+  documentation mirror ([poplolli-agent-public](https://github.com/BlacMeW/poplolli-agent-public)).
+- No change in behaviour.
+
+## [0.2.141] — 2026-12-25
+
+### Changed
+- No change in behaviour. Internal test fix only.
+
+## [0.2.140] — 2026-12-25
+
+### Fixed
+- **Queued messages are no longer lost.** **Send now** could drop the next message in the queue, and a model warning could drop a queued one.
+- **Queued messages stay with their conversation.** You can no longer switch conversations from the project list while a reply is running, so a queued message or **Stop** can't act on a different one.
+- The queue keeps going after a command such as `/help`.
+- The send button shows **Stop** again after you queue a message.
+- Sending only an image while a reply is running no longer stops the reply.
+- Editing a queued message keeps what you were already typing.
+
 ## [0.2.139] — 2026-12-25
 
 ### Security
