@@ -12,6 +12,13 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [0.2.158] — 2026-12-30
+
+### Changed
+
+- **Extension page**: it now describes the macOS app and the command line (CLI)
+  beside the extension, with how to install each. No code changes.
+
 ## [0.2.157] — 2026-12-30
 
 ### Added
