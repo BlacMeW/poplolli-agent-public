@@ -12,6 +12,36 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [app only] — 2026-12-31 — app 0.3.94
+
+The app catches up with extension 0.2.161 (last app release: 0.3.90).
+
+### Added
+
+- **Existing tests are protected** while a Verify command is set: changing one
+  asks you, Auto-Approve included. Shell commands are not covered.
+
+### Changed
+
+- **Asks before doing something else**: when a request looks unsafe or wrong,
+  the agent now says why, proposes an alternative and waits for your answer,
+  instead of making its own version.
+
+### Fixed
+
+- **Restoring a checkpoint could lose your uncommitted work**, and did not undo
+  what the agent had committed.
+- **Restoring a file from an expired checkpoint deleted the file.** Now nothing
+  changes and you are told the checkpoint is gone.
+- Saving a checkpoint no longer touches the git index.
+- **A typo in `settings.json` or `mcp_servers.json` could cost you your API keys**:
+  the invalid file is now kept next to it as `settings.json.invalid-…`.
+- Terminal: typing `exit` no longer keeps a CPU core busy, and Burmese and other
+  non-English characters are no longer broken in long output.
+- One-shot commands: output that is not UTF-8 no longer fails, and a timeout
+  also stops the processes the command started.
+- The step checklist no longer asks for approval.
+
 ## [0.2.161] — 2026-12-31
 
 ### Fixed
