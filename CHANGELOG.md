@@ -12,6 +12,41 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [0.2.161] — 2026-12-31
+
+### Fixed
+
+- **Restoring a checkpoint could lose your uncommitted work**: if a new file
+  was in the way, your other changes were dropped and it still said it worked.
+  It also did not undo what the agent had committed.
+- **Restoring a file from an expired checkpoint deleted the file.** Now nothing
+  changes and you are told the checkpoint is gone.
+- Saving a checkpoint no longer touches the git index (it marked merge
+  conflicts as resolved).
+- **A typo in `settings.json` or `mcp_servers.json` could cost you your API keys**:
+  the next save replaced the whole file. The invalid file is now kept next to it
+  as `settings.json.invalid-…`.
+- Terminal: typing `exit` no longer keeps a CPU core busy, and Burmese and other
+  non-English characters are no longer broken in long output.
+- One-shot commands: output that is not UTF-8 no longer fails, and a timeout
+  also stops the processes the command started.
+
+## [CLI 0.3.94] — 2026-12-31
+
+### Fixed
+
+- **`/undo` could delete a file** if git had already removed the checkpoint. Now
+  nothing changes and you are told the checkpoint is gone.
+- Each turn's checkpoint no longer touches the git index (it marked merge
+  conflicts as resolved).
+- **A typo in `settings.json` or `mcp_servers.json` could cost you your API keys**:
+  the next save replaced the whole file. The invalid file is now kept next to it
+  as `settings.json.invalid-…`.
+- Leaving the sandbox and changing an existing test are asked every time,
+  without an "always allow" choice.
+- `--verify`: when the agent fixes a failure with a command, the check runs
+  again before the exit code is decided.
+
 ## [0.2.160] — 2026-12-31
 
 ### Added
