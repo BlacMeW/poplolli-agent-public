@@ -12,6 +12,36 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [0.2.160] — 2026-12-31
+
+### Added
+
+- **Existing tests are protected** while a Verify command is set: changing one
+  asks you, Auto-Approve included. Shell commands are not covered.
+
+### Changed
+
+- **Asks before doing something else**: when a request looks unsafe or wrong,
+  the agent now says why, proposes an alternative and waits for your answer,
+  instead of making its own version.
+
+## [CLI 0.3.93] — 2026-12-31
+
+### Added
+
+- **`--verify "pytest -q"`**: the agent's edits are checked with your command
+  and it fixes what fails; print mode exits 7 if the check still does not pass.
+  Also `--verify-rounds` and `--verify-timeout`.
+- **Existing tests are protected** while a check command is set: changing one
+  asks you, `accept-edits` and Auto-Approve included, and is refused where
+  nobody can answer. Shell commands are not covered.
+
+### Changed
+
+- **Asks before doing something else**: when a request looks unsafe or wrong,
+  the agent now says why, proposes an alternative and waits for your answer,
+  instead of making its own version.
+
 ## [0.2.159] — 2026-12-30
 
 ### Added
