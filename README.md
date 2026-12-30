@@ -23,6 +23,17 @@ Embeds the Poplolli Agent Studio (multi-provider AI, MCP tools, checkpoints, PTY
 > [!NOTE]
 > This repository is a **public documentation mirror** (README, CHANGELOG, license, images) for [Poplolli Agent](https://marketplace.visualstudio.com/items?itemName=BlacMeW.poplolli-agent). The source code is kept private. Please open feedback on the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=BlacMeW.poplolli-agent).
 
+## Command line (`poplolli`)
+The same agent in your terminal, for macOS and Linux with Python 3.10 or newer:
+
+```bash
+uv tool install https://github.com/BlacMeW/poplolli-agent-public/releases/download/cli-v0.3.91/agentic_coder-0.3.91-py3-none-any.whl
+# or
+pipx install https://github.com/BlacMeW/poplolli-agent-public/releases/download/cli-v0.3.91/agentic_coder-0.3.91-py3-none-any.whl
+```
+
+Then run `poplolli` inside a project folder. Newer versions are the `cli-v*` entries on the [Releases](https://github.com/BlacMeW/poplolli-agent-public/releases) page; to update, install the new URL with `--force`.
+
 ## About — In Memory of Mg Wunna Ko
 
 <p align="center">
