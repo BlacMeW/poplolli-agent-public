@@ -12,6 +12,64 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [app only] — 2026-12-31 — app 0.3.101
+
+### Fixed
+
+- **A planner or reviewer that does not answer no longer holds up the work.** After
+  45 seconds without a sign of life from a cloud model it is asked once more, then
+  the chat's model goes on without it. This could take over 10 minutes, with nothing
+  shown in the chat. Stop now also ends the open request.
+- **Half-finished plans** ("Let me check one more file") are not passed on as the
+  plan: the planner is asked for the plan itself, and skipped if none comes.
+- **Plans for a small local model** come in small steps that are each complete, and
+  the model is told to finish one before it reads for the next. On a broad request
+  it read files until its context was full, forgot them and read them again, without
+  writing anything.
+- **More secret files stay with the worker**: `.aws/`, `.ssh/`, `.kube/` and `secrets/`
+  folders, `secrets.yaml`, `credentials.json`, Terraform state and similar files are
+  no longer shown to the planner and the reviewer.
+
+## [0.2.168] — 2026-12-31
+
+### Fixed
+
+- **Hybrid and multi-agent mode in the IDE extension**: the planner and the reviewer
+  never ran there ("No module named 'rich'"), so the chat's model worked alone.
+- **A planner or reviewer that does not answer no longer holds up the work.** After
+  45 seconds without a sign of life from a cloud model it is asked once more, then
+  the chat's model goes on without it. This could take over 10 minutes, with nothing
+  shown in the chat. Stop now also ends the open request.
+- **Half-finished plans** ("Let me check one more file") are not passed on as the
+  plan: the planner is asked for the plan itself, and skipped if none comes.
+- **Plans for a small local model** come in small steps that are each complete, and
+  the model is told to finish one before it reads for the next. On a broad request
+  it read files until its context was full, forgot them and read them again, without
+  writing anything.
+- **Extension updates install new Python packages.** An existing setup kept its old
+  ones, so web search went without its search package.
+- **More secret files stay with the worker**: `.aws/`, `.ssh/`, `.kube/` and `secrets/`
+  folders, `secrets.yaml`, `credentials.json`, Terraform state and similar files are
+  no longer shown to the planner and the reviewer.
+
+## [CLI 0.3.101] — 2026-12-31
+
+### Fixed
+
+- **A planner or reviewer that does not answer no longer holds up the work.** After
+  45 seconds without a sign of life from a cloud model it is asked once more, then
+  the conversation's model goes on without it. This could take over 10 minutes, with nothing
+  shown on screen. Stop now also ends the open request.
+- **Half-finished plans** ("Let me check one more file") are not passed on as the
+  plan: the planner is asked for the plan itself, and skipped if none comes.
+- **Plans for a small local model** come in small steps that are each complete, and
+  the model is told to finish one before it reads for the next. On a broad request
+  it read files until its context was full, forgot them and read them again, without
+  writing anything.
+- **More secret files stay with the worker**: `.aws/`, `.ssh/`, `.kube/` and `secrets/`
+  folders, `secrets.yaml`, `credentials.json`, Terraform state and similar files are
+  no longer shown to the planner and the reviewer.
+
 ## [app only] — 2026-12-31 — app 0.3.100
 
 ### Fixed
