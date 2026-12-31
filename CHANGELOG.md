@@ -12,6 +12,48 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [app only] — 2027-01-01 — app 0.3.102
+
+### Fixed
+
+- **A review that finds nothing wrong counts as approved** when the reviewer lists what
+  it checked instead of saying "APPROVED": it is asked for its verdict. Small local
+  models do this, and the chat's model then went over finished work again.
+- **A reviewer or planner that reads too much still replies.** When it had used up its
+  reads and asked for one more file, its whole review was lost ("came to no result").
+  Further reads are now refused with a request for the reply, and it gets a few calls to
+  give it. The reviewer also sees twice as much of the changes, so it has less to read.
+- **Long plans reach the chat's model.** A plan was cut after 6,000 characters, often in
+  the middle of its last step; now after 16,000, and between lines. A draft that the planner wrote before the plan itself is left out.
+
+## [0.2.169] — 2027-01-01
+
+### Fixed
+
+- **A review that finds nothing wrong counts as approved** when the reviewer lists what
+  it checked instead of saying "APPROVED": it is asked for its verdict. Small local
+  models do this, and the chat's model then went over finished work again.
+- **A reviewer or planner that reads too much still replies.** When it had used up its
+  reads and asked for one more file, its whole review was lost ("came to no result").
+  Further reads are now refused with a request for the reply, and it gets a few calls to
+  give it. The reviewer also sees twice as much of the changes, so it has less to read.
+- **Long plans reach the chat's model.** A plan was cut after 6,000 characters, often in
+  the middle of its last step; now after 16,000, and between lines. A draft that the planner wrote before the plan itself is left out.
+
+## [CLI 0.3.102] — 2027-01-01
+
+### Fixed
+
+- **A review that finds nothing wrong counts as approved** when the reviewer lists what
+  it checked instead of saying "APPROVED": it is asked for its verdict. Small local
+  models do this, and the chat's model then went over finished work again.
+- **A reviewer or planner that reads too much still replies.** When it had used up its
+  reads and asked for one more file, its whole review was lost ("came to no result").
+  Further reads are now refused with a request for the reply, and it gets a few calls to
+  give it. The reviewer also sees twice as much of the changes, so it has less to read.
+- **Long plans reach the chat's model.** A plan was cut after 6,000 characters, often in
+  the middle of its last step; now after 16,000, and between lines. A draft that the planner wrote before the plan itself is left out.
+
 ## [app only] — 2026-12-31 — app 0.3.101
 
 ### Fixed
