@@ -12,6 +12,31 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [app only] — 2026-12-31 — app 0.3.100
+
+### Fixed
+
+- **Budget limits** (max model calls, tool calls and tokens) count for each message
+  again. They added up over the whole chat, so after a few messages every reply
+  stopped after one step. This also hit free-tier models with a daily request
+  limit, where a limit per message is set automatically.
+
+## [0.2.167] — 2026-12-31
+
+### Fixed
+
+- **Budget limits** (max model calls, tool calls and tokens) count for each message
+  again. They added up over the whole chat, so after a few messages every reply
+  stopped after one step. This also hit free-tier models with a daily request
+  limit, where a limit per message is set automatically.
+
+## [CLI 0.3.100] — 2026-12-31
+
+### Fixed
+
+- `--max-model-calls` and `--max-total-tokens` no longer count what a resumed
+  conversation used before.
+
 ## [app only] — 2026-12-31 — app 0.3.99
 
 ### Added
