@@ -12,6 +12,30 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [app only] — 2026-12-31 — app 0.3.95
+
+The app catches up with extension 0.2.162 (last app release: 0.3.94).
+
+### Added
+
+- **Help for small, local and free-tier models**: a call repeated with the same
+  result is refused, and a model that only repeats refused calls is stopped.
+  Line numbers copied into an edit and made-up project paths (`/project/app.py`)
+  are corrected, a failed edit shows the closest lines, and a turn that ends
+  with a syntax error or no answer is continued (at most twice each).
+- **oMLX memory**: the context limit counts the other loaded models too, and
+  subagents are off when less than 8 GB is left. Memory pressure during a turn
+  is reported, and the next turn uses a smaller context.
+
+### Changed
+
+- **Free-tier models** of OpenAI-compatible providers (NVIDIA and others) get
+  the reduced tool set (`middle`) when small-model mode is `auto`.
+
+### Fixed
+
+- **oMLX**: a model being unloaded was reported as an error.
+
 ## [0.2.162] — 2026-12-31
 
 ### Added
