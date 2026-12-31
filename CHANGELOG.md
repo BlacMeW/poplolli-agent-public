@@ -12,6 +12,66 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [0.2.162] — 2026-12-31
+
+### Added
+
+- **Help for small, local and free-tier models**: a call repeated with the same
+  result is refused, and a model that only repeats refused calls is stopped.
+  Line numbers copied into an edit and made-up project paths (`/project/app.py`)
+  are corrected, a failed edit shows the closest lines, and a turn that ends
+  with a syntax error or no answer is continued (at most twice each).
+- **oMLX memory**: the context limit counts the other loaded models too, and
+  subagents are off when less than 8 GB is left. Memory pressure during a turn
+  is reported, and the next turn uses a smaller context.
+
+### Changed
+
+- **Free-tier models** of OpenAI-compatible providers (NVIDIA and others) get
+  the reduced tool set (`middle`) when small-model mode is `auto`.
+
+### Fixed
+
+- **oMLX**: a model being unloaded was reported as an error.
+
+## [CLI 0.3.95] — 2026-12-31
+
+### Added
+
+- **`@terminal`** gives the agent the output of your last `!command` (macOS and
+  Linux). Nothing is sent unless you write it.
+- **`/verify <command>`** sets or stops the check during a session.
+- **`/unload`** frees oMLX models this session does not use (asks first), and
+  you are warned before a turn when the model does not fit in memory.
+- The files a turn changed are listed when it ends, and a mistyped command gets
+  a suggestion.
+- **Help for small, local and free-tier models**: a call repeated with the same
+  result is refused, and a model that only repeats refused calls is stopped.
+  Line numbers copied into an edit and made-up project paths (`/project/app.py`)
+  are corrected, a failed edit shows the closest lines, and a turn that ends
+  with a syntax error or no answer is continued (at most twice each).
+- **oMLX memory**: the context limit counts the other loaded models too, and
+  subagents are off when less than 8 GB is left. Memory pressure during a turn
+  is reported, and the next turn uses a smaller context.
+
+### Changed
+
+- **Free-tier models** of OpenAI-compatible providers (NVIDIA and others) get
+  the reduced tool set (`middle`) when small-model mode is `auto`.
+
+### Fixed
+
+- **Shift+Tab in `auto`** showed `accept-edits` while commands still ran without
+  asking. It now leaves `auto`, and the toolbar always names a policy other than
+  `ask`.
+- **`@file`** works for `/add-dir` folders, names with spaces (`@"my file.md"`)
+  and names in other scripts.
+- A message that starts with a path (`/Users/me/x.py …`) is no longer refused as
+  an unknown command.
+- A stopped or failed turn keeps the part of the answer already shown, for
+  `/history`, `/export` and `/copy`.
+- Ctrl-C in a `!command` ends only that command.
+
 ## [app only] — 2026-12-31 — app 0.3.94
 
 The app catches up with extension 0.2.161 (last app release: 0.3.90).
