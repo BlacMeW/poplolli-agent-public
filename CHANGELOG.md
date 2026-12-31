@@ -12,6 +12,29 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [app only] — 2026-12-31 — app 0.3.96
+
+### Fixed
+
+- **Saving settings could lose your API keys** when the settings file could not
+  be read at that moment. The save now fails and the file stays as it was.
+
+## [0.2.163] — 2026-12-31
+
+### Fixed
+
+- **Saving settings could lose your API keys** when the settings file could not
+  be read at that moment. The save now fails and the file stays as it was.
+- **Windows**: saving settings or a chat no longer fails with "Access is denied"
+  when another window or a virus scanner has the file open for a moment.
+
+## [CLI 0.3.96] — 2026-12-31
+
+### Fixed
+
+- **Saving settings could lose your API keys** when the settings file could not
+  be read at that moment. The save now fails and the file stays as it was.
+
 ## [app only] — 2026-12-31 — app 0.3.95
 
 The app catches up with extension 0.2.162 (last app release: 0.3.94).
