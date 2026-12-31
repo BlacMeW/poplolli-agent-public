@@ -12,6 +12,78 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [app only] — 2026-12-31 — app 0.3.97
+
+### Added
+
+- **Hybrid & multi-agent mode** (off by default). A second model can plan before
+  the chat's model works, check its changes after, or both. Mix local and cloud
+  models, or two cloud models. Set it up in Settings under "Hybrid & Multi-agent".
+
+### Changed
+
+- **Fewer tokens per model call** for local and free-tier models: the short prompt
+  is now also used when Auto picks the middle tool set without MCP servers (about
+  6-7k tokens instead of 9-11k). Long
+  files are read in parts, and free-tier chats are compacted earlier.
+
+### Fixed
+
+- **Your MCP server list could be lost** when its file could not be read at that
+  moment and you then added, imported or switched a server. The change now fails
+  with an error and the list stays as it was.
+- **Two windows could undo each other's MCP servers.** Each saved its own copy of
+  the whole list. Now only what you changed is saved, and opening the MCP page
+  shows servers added in another window or with the CLI.
+
+## [0.2.164] — 2026-12-31
+
+### Added
+
+- **Hybrid & multi-agent mode** (off by default). A second model can plan before
+  the chat's model works, check its changes after, or both. Mix local and cloud
+  models, or two cloud models. Set it up in Settings under "Hybrid & Multi-agent".
+
+### Changed
+
+- **Fewer tokens per model call** for local and free-tier models: the short prompt
+  is now also used when Auto picks the middle tool set without MCP servers (about
+  6-7k tokens instead of 9-11k). Long
+  files are read in parts, and free-tier chats are compacted earlier.
+
+### Fixed
+
+- **Your MCP server list could be lost** when its file could not be read at that
+  moment and you then added, imported or switched a server. The change now fails
+  with an error and the list stays as it was.
+- **Two windows could undo each other's MCP servers.** Each saved its own copy of
+  the whole list. Now only what you changed is saved, and opening the MCP page
+  shows servers added in another window or with the CLI.
+
+## [CLI 0.3.97] — 2026-12-31
+
+### Added
+
+- **Hybrid & multi-agent mode** (off by default). A second model can plan before
+  the chat's model works, check its changes after, or both. Mix local and cloud
+  models, or two cloud models. Set it up with `/team`, or for
+  one run with `--agents plan|review|both`.
+
+### Changed
+
+- **Fewer tokens per model call** for local and free-tier models: the short prompt
+  is now also used in CLI chats with small-model mode on, and when Auto picks the
+  middle tool set without MCP servers (about 6-7k tokens instead of 9-11k). Long
+  files are read in parts, and free-tier chats are compacted earlier.
+
+### Fixed
+
+- **Your MCP server list could be lost** when its file could not be read at that
+  moment and you then added, imported or switched a server. The change now fails
+  with an error and the list stays as it was.
+- **Two windows could undo each other's MCP servers.** Each saved its own copy of
+  the whole list. Now only what you changed is saved.
+
 ## [app only] — 2026-12-31 — app 0.3.96
 
 ### Fixed
