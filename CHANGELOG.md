@@ -12,6 +12,36 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [app only] — 2026-12-31 — app 0.3.99
+
+### Added
+
+- **Hybrid & multi-agent**: the reviewer also checks the fixes it asked for.
+  "Reviews per turn" (1 to 3, default 2) in Settings.
+- The planner and reviewer now know the last messages of the chat, so "yes, do
+  it" can be planned. The reviewer is told how the project's check command ended,
+  and a long diff shows a part of every file.
+- A message added to a running turn while the planner or reviewer works reaches
+  the chat's model in the same turn.
+
+### Fixed
+
+- **Hybrid & multi-agent**: after a few turns the planner and reviewer had used up
+  their model calls for the whole chat, and half a sentence was passed on as the
+  plan or as review findings. The limit is now per turn, and one that reaches it
+  is asked once to answer from what it has read.
+- Stop now also works while a role waits for a rate limit or the turn is between
+  two models.
+- If the run that fixes review findings failed, the first reply and its token
+  count were lost.
+- No fix run starts after a run stopped at your own limit, or past a daily limit.
+- A plan approved after a plan turn is no longer replaced by the planner's.
+- "APPROVED" with an explanation on the same line, or right after other text, is
+  understood. A refused edit no longer starts a review.
+- `.env` and key files mentioned with `@` in a message are not sent to the planner
+  or reviewer.
+- Settings: changing several multi-agent options quickly could save an older choice.
+
 ## [0.2.166] — 2026-12-31
 
 ### Added
