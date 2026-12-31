@@ -12,6 +12,30 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [app only] — 2026-12-31 — app 0.3.98
+
+### Fixed
+
+- **Hybrid & multi-agent**: the planner and reviewer can no longer read or search
+  `.env` and key files. Before, a search over the project could send their lines
+  to the planner's or reviewer's provider.
+
+## [0.2.165] — 2026-12-31
+
+### Fixed
+
+- **Hybrid & multi-agent**: the planner and reviewer can no longer read or search
+  `.env` and key files. Before, a search over the project could send their lines
+  to the planner's or reviewer's provider.
+
+## [CLI 0.3.98] — 2026-12-31
+
+### Fixed
+
+- **Hybrid & multi-agent**: the planner and reviewer can no longer read or search
+  `.env` and key files. Before, a search over the project could send their lines
+  to the planner's or reviewer's provider.
+
 ## [app only] — 2026-12-31 — app 0.3.97
 
 ### Added
