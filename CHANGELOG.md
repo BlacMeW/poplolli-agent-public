@@ -12,6 +12,39 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [app only] — 2027-01-01 — app 0.3.103
+
+### Fixed
+
+- **The planner's plan survives a full context.** Each time a small context was compacted,
+  the end of the plan was lost and the model looked for it or guessed. It now gets the
+  whole plan with the new `read_plan` tool, and again after every compaction.
+- **Text search finds what is there.** The model's search for `a|b` looked for that exact
+  text, and a match often gave only the file's name. Alternatives now work, and the
+  matching lines are shown. On Windows a search in a single file found nothing at all.
+
+## [0.2.170] — 2027-01-01
+
+### Fixed
+
+- **The planner's plan survives a full context.** Each time a small context was compacted,
+  the end of the plan was lost and the model looked for it or guessed. It now gets the
+  whole plan with the new `read_plan` tool, and again after every compaction.
+- **Text search finds what is there.** The model's search for `a|b` looked for that exact
+  text, and a match often gave only the file's name. Alternatives now work, and the
+  matching lines are shown. On Windows a search in a single file found nothing at all.
+
+## [CLI 0.3.103] — 2027-01-01
+
+### Fixed
+
+- **The planner's plan survives a full context.** Each time a small context was compacted,
+  the end of the plan was lost and the model looked for it or guessed. It now gets the
+  whole plan with the new `read_plan` tool, and again after every compaction.
+- **Text search finds what is there.** The model's search for `a|b` looked for that exact
+  text, and a match often gave only the file's name. Alternatives now work, and the
+  matching lines are shown. On Windows a search in a single file found nothing at all.
+
 ## [app only] — 2027-01-01 — app 0.3.102
 
 ### Fixed
