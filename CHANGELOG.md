@@ -12,6 +12,81 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [app only] — 2027-01-01 — app 0.3.104
+
+### Changed
+
+- **Big tasks with a small context are done piece by piece.** With a planner, a model whose
+  context is small now does each piece of a long plan in a session of its own, which gets
+  only that piece and short notes on the finished ones. Before, one session carried the whole
+  plan and could fill up again and again before its first edit. A piece that gets stuck or
+  fails the project's check is tried once more. One whose context filled up with reading
+  alone is told to write a first small part before it reads everything again.
+
+### Fixed
+
+- **Deleting your untracked files asks first.** With Auto-Approve a model that cleaned up after
+  a test could delete a local database or a `.env` that git cannot bring back. Such a command
+  now needs your OK each time; files made during the task and build folders do not.
+- **The plan is handed over once.** Small models asked for it twice in a row, which filled
+  their context with two copies.
+- **A finished edit is no longer lost to a reminder.** Right after the context was compacted,
+  the reminder of the plan or the step list could refuse a long edit, and small models did not
+  write it again.
+- **One search can no longer fill the context.** A search in a file with very long lines, or in
+  the agent's own conversation log, returned up to 49,000 characters. On macOS and Windows
+  folder searches now leave out minified files and source maps.
+
+## [0.2.171] — 2027-01-01
+
+### Changed
+
+- **Big tasks with a small context are done piece by piece.** With a planner, a model whose
+  context is small now does each piece of a long plan in a session of its own, which gets
+  only that piece and short notes on the finished ones. Before, one session carried the whole
+  plan and could fill up again and again before its first edit. A piece that gets stuck or
+  fails the project's check is tried once more. One whose context filled up with reading
+  alone is told to write a first small part before it reads everything again.
+
+### Fixed
+
+- **Deleting your untracked files asks first.** With Auto-Approve a model that cleaned up after
+  a test could delete a local database or a `.env` that git cannot bring back. Such a command
+  now needs your OK each time; files made during the task and build folders do not.
+- **The plan is handed over once.** Small models asked for it twice in a row, which filled
+  their context with two copies.
+- **A finished edit is no longer lost to a reminder.** Right after the context was compacted,
+  the reminder of the plan or the step list could refuse a long edit, and small models did not
+  write it again.
+- **One search can no longer fill the context.** A search in a file with very long lines, or in
+  the agent's own conversation log, returned up to 49,000 characters. On macOS and Windows
+  folder searches now leave out minified files and source maps.
+
+## [CLI 0.3.104] — 2027-01-01
+
+### Changed
+
+- **Big tasks with a small context are done piece by piece.** With a planner, a model whose
+  context is small now does each piece of a long plan in a session of its own, which gets
+  only that piece and short notes on the finished ones. Before, one session carried the whole
+  plan and could fill up again and again before its first edit. A piece that gets stuck or
+  fails the project's check is tried once more. One whose context filled up with reading
+  alone is told to write a first small part before it reads everything again.
+
+### Fixed
+
+- **Deleting your untracked files asks first.** With Auto-Approve a model that cleaned up after
+  a test could delete a local database or a `.env` that git cannot bring back. Such a command
+  now needs your OK each time; files made during the task and build folders do not.
+- **The plan is handed over once.** Small models asked for it twice in a row, which filled
+  their context with two copies.
+- **A finished edit is no longer lost to a reminder.** Right after the context was compacted,
+  the reminder of the plan or the step list could refuse a long edit, and small models did not
+  write it again.
+- **One search can no longer fill the context.** A search in a file with very long lines, or in
+  the agent's own conversation log, returned up to 49,000 characters. On macOS and Windows
+  folder searches now leave out minified files and source maps.
+
 ## [app only] — 2027-01-01 — app 0.3.103
 
 ### Fixed
