@@ -12,6 +12,142 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [app only] — 2027-01-01 — app 0.3.105
+
+### Added
+
+- **The agent opens the page it changed and uses it.** On macOS and Linux, with
+  Chrome, Edge or Chromium installed, it can start the project's app, click, type and reload in a real browser, and
+  sees JavaScript errors, failed requests and what each click did. The app runs in a
+  temporary copy without databases and secret files, so your data stays as it is. An agent
+  that edited a page and did not open it is asked to before it ends, one that saw a
+  fault and ends anyway is sent back to it, and the reviewer gets what the page showed.
+
+### Changed
+
+- **A long plan is shown as one card.** It has a check mark for each finished step, a progress
+  bar, the session the step is in, and the current step's checklist under that step. Before, each change of step added a row to the chat,
+  often the same one many times. Notices are slimmer, and the chat stays at the newest text
+  when the card grows.
+- **Settings has tabs:** Model, Agent, Team, Tools, Limits and Look. What is rarely needed is under
+  Advanced, and settings that the chosen provider does not use are hidden.
+- **Small-model mode says what each choice gives and costs.** Settings shows Auto, Middle, On and
+  Off as rows, each with what it leaves out and how much context stays free for the work with your model.
+- **A small model no longer loses its place.** When its context is nearly full in the middle
+  of a piece of a long plan, it first writes what it has read for, then the piece goes on in an
+  empty one, with notes that Poplolli takes from the files: the functions changed so far, the checklist and the last check's result.
+  Before, the model had to sum up its own work, which took about a minute each time, and it
+  then searched for where it had stopped.
+
+### Fixed
+
+- **Local models on oMLX get the context that fits in memory.** The size of a model's files was
+  taken for the memory it uses, so a model that keeps part of them on disk was held to 32k. The
+  memory is now also measured again for each session of a long plan: the context grows when
+  memory is freed, and shrinks when it runs short.
+- **Git commands that throw away your uncommitted changes ask first.** `git checkout -- file`,
+  `git restore`, `git reset --hard`, `git stash drop` and the like now take your OK when they
+  hit changes that are in no commit, with Auto-Approve too.
+- **A piece of a plan no longer counts as done while its tests fail or its own
+  checklist has open steps.** A small model ended with
+  "two tests are left for the next session", and the work went on with the next piece. Such a
+  piece is now sent back a few times, and after that the end of the work hears of it.
+- **The end of a long plan no longer hangs.** When the context of the closing session was
+  compacted, the model asked for the plan again and again and was told that there is none. It
+  now gets the request back, and a model that only asks for the plan is stopped.
+- **An edit that names lines but not their text is explained.** Small models repeated it
+  several times; they now get the lines to copy.
+
+## [0.2.172] — 2027-01-01
+
+### Added
+
+- **The agent opens the page it changed and uses it.** On macOS and Linux, with
+  Chrome, Edge or Chromium installed, it can start the project's app, click, type and reload in a real browser, and
+  sees JavaScript errors, failed requests and what each click did. The app runs in a
+  temporary copy without databases and secret files, so your data stays as it is. An agent
+  that edited a page and did not open it is asked to before it ends, one that saw a
+  fault and ends anyway is sent back to it, and the reviewer gets what the page showed.
+
+### Changed
+
+- **A long plan is shown as one card.** It has a check mark for each finished step, a progress
+  bar, the session the step is in, and the current step's checklist under that step. Before, each change of step added a row to the chat,
+  often the same one many times. Notices are slimmer, and the chat stays at the newest text
+  when the card grows.
+- **Settings has tabs:** Model, Agent, Team, Tools, Limits and Look. What is rarely needed is under
+  Advanced, and settings that the chosen provider does not use are hidden.
+- **Small-model mode says what each choice gives and costs.** Settings shows Auto, Middle, On and
+  Off as rows, each with what it leaves out and how much context stays free for the work with your model.
+- **A small model no longer loses its place.** When its context is nearly full in the middle
+  of a piece of a long plan, it first writes what it has read for, then the piece goes on in an
+  empty one, with notes that Poplolli takes from the files: the functions changed so far, the checklist and the last check's result.
+  Before, the model had to sum up its own work, which took about a minute each time, and it
+  then searched for where it had stopped.
+
+### Fixed
+
+- **Local models on oMLX get the context that fits in memory.** The size of a model's files was
+  taken for the memory it uses, so a model that keeps part of them on disk was held to 32k. The
+  memory is now also measured again for each session of a long plan: the context grows when
+  memory is freed, and shrinks when it runs short.
+- **Git commands that throw away your uncommitted changes ask first.** `git checkout -- file`,
+  `git restore`, `git reset --hard`, `git stash drop` and the like now take your OK when they
+  hit changes that are in no commit, with Auto-Approve too.
+- **A piece of a plan no longer counts as done while its tests fail or its own
+  checklist has open steps.** A small model ended with
+  "two tests are left for the next session", and the work went on with the next piece. Such a
+  piece is now sent back a few times, and after that the end of the work hears of it.
+- **The end of a long plan no longer hangs.** When the context of the closing session was
+  compacted, the model asked for the plan again and again and was told that there is none. It
+  now gets the request back, and a model that only asks for the plan is stopped.
+- **An edit that names lines but not their text is explained.** Small models repeated it
+  several times; they now get the lines to copy.
+
+## [CLI 0.3.105] — 2027-01-01
+
+### Added
+
+- **Burmese in the CLI**: the CLI asks the terminal how wide it draws Burmese
+  signs, so the cursor stands where you type and no old text stays behind (the
+  terminals in VS Code and its kin count them differently from others, and
+  Ghostty gives a letter with all its signs two cells at most). ← → and
+  Delete take a whole letter with its signs, Backspace one sign, and answers
+  are broken between syllables, not inside one.
+- **The agent opens the page it changed and uses it.** On macOS and Linux, with
+  Chrome, Edge or Chromium installed, it can start the project's app, click, type and reload in a real browser, and
+  sees JavaScript errors, failed requests and what each click did. The app runs in a
+  temporary copy without databases and secret files, so your data stays as it is. An agent
+  that edited a page and did not open it is asked to before it ends, one that saw a
+  fault and ends anyway is sent back to it, and the reviewer gets what the page showed.
+
+### Changed
+
+- **A small model no longer loses its place.** When its context is nearly full in the middle
+  of a piece of a long plan, it first writes what it has read for, then the piece goes on in an
+  empty one, with notes that Poplolli takes from the files: the functions changed so far, the checklist and the last check's result.
+  Before, the model had to sum up its own work, which took about a minute each time, and it
+  then searched for where it had stopped.
+
+### Fixed
+
+- **Local models on oMLX get the context that fits in memory.** The size of a model's files was
+  taken for the memory it uses, so a model that keeps part of them on disk was held to 32k. The
+  memory is now also measured again for each session of a long plan: the context grows when
+  memory is freed, and shrinks when it runs short.
+- **Git commands that throw away your uncommitted changes ask first.** `git checkout -- file`,
+  `git restore`, `git reset --hard`, `git stash drop` and the like now take your OK when they
+  hit changes that are in no commit, with Auto-Approve too.
+- **A piece of a plan no longer counts as done while its tests fail or its own
+  checklist has open steps.** A small model ended with
+  "two tests are left for the next session", and the work went on with the next piece. Such a
+  piece is now sent back a few times, and after that the end of the work hears of it.
+- **The end of a long plan no longer hangs.** When the context of the closing session was
+  compacted, the model asked for the plan again and again and was told that there is none. It
+  now gets the request back, and a model that only asks for the plan is stopped.
+- **An edit that names lines but not their text is explained.** Small models repeated it
+  several times; they now get the lines to copy.
+
 ## [app only] — 2027-01-01 — app 0.3.104
 
 ### Changed
