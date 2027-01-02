@@ -12,6 +12,63 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [app only] — 2027-01-02 — app 0.3.107
+
+### Added
+- Page check: the agent can click at a place in a canvas, map or board and drag things,
+  also onto one another. It is told where a drawing changed, when a step changed nothing
+  in it, and when a drawing is not the same after a reload.
+
+### Fixed
+- With a planner and a reviewer: an agent that only wrote a plan and asked whether to
+  begin is told to do the work, and nothing is reviewed before there are changes.
+- An agent that runs one throw-away script after another without changing the project is
+  interrupted once and pointed to simpler tests and the page itself.
+- Settings, Team: the list of models opens under its field and in the theme's colours, and
+  the field no longer turns white after a choice. Speech and embedding models are left out.
+- Settings: selecting text in a field and letting go outside the dialog no longer closes it.
+- Settings: the free context per small-model mode is measured again when the provider,
+  model, MCP tools or compaction size changes, and the system prompt is saved when you
+  leave its field, not only with Done.
+- Settings: the browser no longer fills saved logins into the URL and key fields,
+  checkboxes and native lists follow the theme, every field has a name for screen readers,
+  the sandbox options are readable, and the approval policy has the same names as in the chat.
+
+## [0.2.174] — 2027-01-02
+
+### Added
+- Page check: the agent can click at a place in a canvas, map or board and drag things,
+  also onto one another. It is told where a drawing changed, when a step changed nothing
+  in it, and when a drawing is not the same after a reload.
+
+### Fixed
+- With a planner and a reviewer: an agent that only wrote a plan and asked whether to
+  begin is told to do the work, and nothing is reviewed before there are changes.
+- An agent that runs one throw-away script after another without changing the project is
+  interrupted once and pointed to simpler tests and the page itself.
+- Settings, Team: the list of models opens under its field and in the theme's colours, and
+  the field no longer turns white after a choice. Speech and embedding models are left out.
+- Settings: selecting text in a field and letting go outside the dialog no longer closes it.
+- Settings: the free context per small-model mode is measured again when the provider,
+  model, MCP tools or compaction size changes, and the system prompt is saved when you
+  leave its field, not only with Done.
+- Settings: the browser no longer fills saved logins into the URL and key fields,
+  checkboxes and native lists follow the theme, every field has a name for screen readers,
+  the sandbox options are readable, and the approval policy has the same names as in the chat.
+
+## [CLI 0.3.107] — 2027-01-02
+
+### Added
+- Page check: the agent can click at a place in a canvas, map or board and drag things,
+  also onto one another. It is told where a drawing changed, when a step changed nothing
+  in it, and when a drawing is not the same after a reload.
+
+### Fixed
+- With a planner and a reviewer: an agent that only wrote a plan and asked whether to
+  begin is told to do the work, and nothing is reviewed before there are changes.
+- An agent that runs one throw-away script after another without changing the project is
+  interrupted once and pointed to simpler tests and the page itself.
+
 ## [app only] — 2027-01-02 — app 0.3.106
 
 ### Added
