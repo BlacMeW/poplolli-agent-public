@@ -12,6 +12,46 @@ and the project uses two version lines (git tags are prefixed accordingly):
 
 ## [Unreleased]
 
+## [app only] — 2027-01-02 — app 0.3.106
+
+### Added
+- Chat: a finished step opens to what was done in it (files read and edited, commands
+  run), in the pinned card while the agent works and in a long plan's card afterwards.
+  The running step shows its calls as they come.
+
+### Changed
+- Chat: every checklist has the step card's top line, with the current step's name and a
+  progress bar, also when the work is not split into sessions.
+
+### Fixed
+- A model that writes the same text without end is stopped, and the repeated part is cut
+  from its reply. A saved chat that holds such a reply no longer freezes the window.
+- Chat: line breaks in your own messages are kept.
+- Chat: `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` and `[!CAUTION]` are shown as boxes.
+
+## [0.2.173] — 2027-01-02
+
+### Added
+- Chat: a finished step opens to what was done in it (files read and edited, commands
+  run), in the pinned card while the agent works and in a long plan's card afterwards.
+  The running step shows its calls as they come.
+
+### Changed
+- Chat: every checklist has the step card's top line, with the current step's name and a
+  progress bar, also when the work is not split into sessions.
+
+### Fixed
+- A model that writes the same text without end is stopped, and the repeated part is cut
+  from its reply. A saved chat that holds such a reply no longer freezes the window.
+- Chat: line breaks in your own messages are kept.
+- Chat: `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` and `[!CAUTION]` are shown as boxes.
+
+## [CLI 0.3.106] — 2027-01-02
+
+### Fixed
+- A model that writes the same text without end is stopped, and the repeated part is cut
+  from its reply.
+
 ## [app only] — 2027-01-01 — app 0.3.105
 
 ### Added
